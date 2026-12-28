@@ -6,7 +6,108 @@ Roll with dice from the rulebooks of Dungeons & Dragons in Foundry VTT. There ar
 
 > **For personal use only.** You're welcome to install the module and roll its dice in your own games. Please don't copy, reuse, share or republish any of it. Only Foundry Gaming, which makes Foundry VTT, may distribute it. This isn't an open source project, and contributions aren't accepted. See the [LICENSE](LICENSE).
 
-[Installing](#installing) · [Choosing your dice](#choosing-your-dice) · [Settings](#settings) · [Coins](#coins) · [Hidden rolls](#hidden-rolls) · [The dice](#the-dice) · [Sogrom's other dice](#sogroms-other-dice)
+[The dice](#the-dice) · [Installing](#installing) · [Choosing your dice](#choosing-your-dice) · [Settings](#settings) · [Coins](#coins) · [Hidden rolls](#hidden-rolls) · [Sogrom's other dice](#sogroms-other-dice)
+
+## The dice
+
+Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. These are the d20s, as they look in Foundry. Sets marked 🔆 also glow, and sets marked 🐾 leave a trail.
+
+[Player's Handbook](#players-handbook) · [Dungeon Master's Guide](#dungeon-masters-guide) · [Monster Manual](#monster-manual) · [Tasha's Cauldron of Everything](#tashas-cauldron-of-everything) · [Heroes of the Borderlands](#heroes-of-the-borderlands)
+
+### Player's Handbook
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/arcane.webp" width="190" alt="Arcane Magic d20"><br>
+      <b>Arcane Magic 🔆</b><br>Circles of power, turning deep inside
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/primal.webp" width="190" alt="Primal Magic d20"><br>
+      <b>Primal Magic</b><br>Oak leaves falling through a forest
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/divine.webp" width="190" alt="Divine Magic d20"><br>
+      <b>Divine Magic 🔆</b><br>Slow rays of holy light
+    </td>
+  </tr>
+</table>
+
+### Dungeon Master's Guide
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/greyhawk.webp" width="190" alt="Greyhawk d20"><br>
+      <b>Greyhawk</b><br>The Flanaess hex map, under passing clouds
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/greatwheel.webp" width="190" alt="The Great Wheel d20"><br>
+      <b>The Great Wheel</b><br>The rings of planes, turning round the Outlands
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/manythings.webp" width="190" alt="Deck of Many Things d20"><br>
+      <b>Deck of Many Things 🐾</b><br>Cards tumbling over and over
+    </td>
+  </tr>
+</table>
+
+### Monster Manual
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/beholder.webp" width="190" alt="Beholder d20"><br>
+      <b>Beholder 🔆</b><br>A great eye on every side
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/gelatinous.webp" width="190" alt="Gelatinous Cube d20"><br>
+      <b>Gelatinous Cube 🐾</b><br>What's left of the last party, hanging in the jelly
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/mimic.webp" width="190" alt="Mimic d20"><br>
+      <b>Mimic</b><br>Plain old planks, but for the teeth and eyes
+    </td>
+  </tr>
+</table>
+
+### Tasha's Cauldron of Everything
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/cauldron.webp" width="190" alt="Bubbling Cauldron d20"><br>
+      <b>Bubbling Cauldron 🔆 🐾</b><br>A rolling boil of bubbles
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/laughter.webp" width="190" alt="Hideous Laughter d20"><br>
+      <b>Hideous Laughter</b><br>Laughter that gets louder
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/tattoos.webp" width="190" alt="Spellwrought Tattoos d20"><br>
+      <b>Spellwrought Tattoos</b><br>Magic running through the ink
+    </td>
+  </tr>
+</table>
+
+### Heroes of the Borderlands
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/keep.webp" width="190" alt="Keep on the Borderlands d20"><br>
+      <b>Keep on the Borderlands</b><br>Castle walls by torchlight
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/chaoscaves.webp" width="190" alt="Caves of Chaos d20"><br>
+      <b>Caves of Chaos</b><br>Something grins as the torch goes past
+    </td>
+    <td align="center" valign="top" width="200">
+      <img src="docs/moving/borderwilds.webp" width="190" alt="The Wilderness d20"><br>
+      <b>The Wilderness</b><br>Pines in the morning mist
+    </td>
+  </tr>
+</table>
 
 ## Installing
 
@@ -49,107 +150,6 @@ Flip a coin with `/roll 1dc`. It's gold in every set, with the set's own emblem 
 ## Hidden rolls
 
 Each set has its own ghost dice, with "?" on every side, so a hidden roll doesn't give its result away. They don't move, glow or leave a trail. Turn on **Show Ghost dice for hidden rolls** in Dice So Nice's settings.
-
-## The dice
-
-Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) and a coin. Sets marked 🔆 also glow, and sets marked 🐾 leave a trail.
-
-[Player's Handbook](#players-handbook) · [Dungeon Master's Guide](#dungeon-masters-guide) · [Monster Manual](#monster-manual) · [Tasha's Cauldron of Everything](#tashas-cauldron-of-everything) · [Heroes of the Borderlands](#heroes-of-the-borderlands)
-
-### Player's Handbook
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/arcane/picture.webp" width="128" alt="Arcane Magic d20"><br>
-      <b>Arcane Magic 🔆</b><br>Circles of power, turning deep inside
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/primal/picture.webp" width="128" alt="Primal Magic d20"><br>
-      <b>Primal Magic</b><br>Oak leaves falling through a forest
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/divine/picture.webp" width="128" alt="Divine Magic d20"><br>
-      <b>Divine Magic 🔆</b><br>Slow rays of holy light
-    </td>
-  </tr>
-</table>
-
-### Dungeon Master's Guide
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/greyhawk/picture.webp" width="128" alt="Greyhawk d20"><br>
-      <b>Greyhawk</b><br>The Flanaess hex map, under passing clouds
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/greatwheel/picture.webp" width="128" alt="The Great Wheel d20"><br>
-      <b>The Great Wheel</b><br>The rings of planes, turning round the Outlands
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/manythings/picture.webp" width="128" alt="Deck of Many Things d20"><br>
-      <b>Deck of Many Things 🐾</b><br>Cards tumbling over and over
-    </td>
-  </tr>
-</table>
-
-### Monster Manual
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/beholder/picture.webp" width="128" alt="Beholder d20"><br>
-      <b>Beholder 🔆</b><br>A great eye on every side
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/gelatinous/picture.webp" width="128" alt="Gelatinous Cube d20"><br>
-      <b>Gelatinous Cube 🐾</b><br>What's left of the last party, hanging in the jelly
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/mimic/picture.webp" width="128" alt="Mimic d20"><br>
-      <b>Mimic</b><br>Plain old planks, but for the teeth and eyes
-    </td>
-  </tr>
-</table>
-
-### Tasha's Cauldron of Everything
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/cauldron/picture.webp" width="128" alt="Bubbling Cauldron d20"><br>
-      <b>Bubbling Cauldron 🔆 🐾</b><br>A rolling boil of bubbles
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/laughter/picture.webp" width="128" alt="Hideous Laughter d20"><br>
-      <b>Hideous Laughter</b><br>Laughter that gets louder
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/tattoos/picture.webp" width="128" alt="Spellwrought Tattoos d20"><br>
-      <b>Spellwrought Tattoos</b><br>Magic running through the ink
-    </td>
-  </tr>
-</table>
-
-### Heroes of the Borderlands
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/keep/picture.webp" width="128" alt="Keep on the Borderlands d20"><br>
-      <b>Keep on the Borderlands</b><br>Castle walls by torchlight
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/chaoscaves/picture.webp" width="128" alt="Caves of Chaos d20"><br>
-      <b>Caves of Chaos</b><br>Something grins as the torch goes past
-    </td>
-    <td align="center" valign="top" width="200">
-      <img src="assets/dice/borderwilds/picture.webp" width="128" alt="The Wilderness d20"><br>
-      <b>The Wilderness</b><br>Pines in the morning mist
-    </td>
-  </tr>
-</table>
 
 ## Sogrom's other dice
 
