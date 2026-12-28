@@ -6,7 +6,7 @@ export const MODULE_ID = "sogrom-dnd-dice";
 export const GROUPS = {
   PlayersHandbook: ["arcane", "primal", "divine"],
   DungeonMastersGuide: ["greyhawk", "greatwheel", "manythings"],
-  MonsterManual: ["beholder", "gelatinous", "mimic"],
+  MonsterManual: ["lairactions", "hoard", "bestiary"],
   TashasCauldron: ["cauldron", "laughter", "tattoos"],
   HeroesOfTheBorderlands: ["keep", "chaoscaves", "borderwilds"]
 };
