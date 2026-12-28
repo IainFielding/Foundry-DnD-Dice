@@ -98,176 +98,98 @@ export const CORE = {
     shine = #f0c060 * body * pow(abs(flip), 20.0) * 0.14;`,
 
   /* ---- Monster Manual ---- */
-  beholder: /* glsl */`
-    // Every side is the beholder's great eye, which widens and narrows as it looks at you. Its highest number fires all ten of its
-    // eye rays, and its lowest is its antimagic cone, which drains the colour from the die and stops it
-    float now = time - (max(dndSince - 1.1, 0.0) * max(-dndMood, 0.0));
-    float r = length(q), a = atan(q.y, q.x);
-    float wide = 0.78 + (0.10 * sin((now * 0.7) + (side.x * 6.0))) + (0.03 * sin(now * 2.3)) - (0.30 * dndBest);
-    vec3 grain = dndNoise(vec3(cos(a) * 9.0, sin(a) * 9.0, (r * 1.6) - (now * 0.10)));
-    float fibre = smoothstep(0.25, 0.75, grain.x);
-    vec3 iris = mix(#0a6048, #42f0a0, fibre * smoothstep(1.7, wide, r));
-    iris = mix(iris, #e4ffb0, smoothstep(0.16, 0.0, abs(r - wide - 0.10)) * mix(0.4, 1.0, fibre));
-    iris = mix(iris, #1c1030, smoothstep(1.35, 1.75, r));
-    paint = mix(iris, #04080c, smoothstep(wide + 0.02, wide - 0.05, r));
-    float ray = smoothstep(0.30, 0.0, abs(r - wide - 0.12)) * mix(0.35, 1.0, fibre);
-    shine = #30e890 * ray * 0.55;
-    rim = #1c9c70;
-    glow = #28e08c * ray * 0.5;
-    if ( dndBest > 0.0 ) {
-      // Charm, paralysis, fear, slowness, enervation, telekinesis, sleep, petrification, disintegration and death
-      vec3 rays[10] = vec3[10](#ff58b8, #ffd830, #8c30ff, #3070ff, #a0ff28, #28e8ff, #5848ff, #ff8c28, #28ff60, #ff2020);
-      vec3 beams = vec3(0.0), lit = vec3(0.0), here = normalize(dndSpot);
-      for ( int i = 0; i < 10; i++ ) {
-        float n = float(i), when = dndSince - 0.10 - (n * 0.07);
-        if ( when < 0.0 ) continue;
-        // Spread evenly round the die, each sweeping about its own way
-        float high = 1.0 - ((n + 0.5) / 5.0), turn = (n * 2.39996) + (dndSeed * 6.28) + (time * (mod(n, 2.0) < 0.5 ? 0.55 : -0.45));
-        high = clamp(high + (0.16 * sin((time * 0.9) + (n * 1.7))), -0.98, 0.98);
-        vec3 way = vec3(cos(turn) * sqrt(1.0 - (high * high)), high, sin(turn) * sqrt(1.0 - (high * high)));
-        // How near our line of sight comes to the beam, which runs from the middle of the die out through its side
-        float slant = dot(dndInto, way), along = dot(dndSpot, way), into_ = dot(dndSpot, dndInto);
-        float out_ = (along - (slant * into_)) / max(1.0 - (slant * slant), 0.02);
-        float miss = length(dndSpot + (dndInto * max((slant * out_) - into_, 0.0)) - (way * max(out_, 0.0)));
-        float burst = 1.0 + (2.0 * exp(-when * 5.0)), flicker = 0.85 + (0.15 * sin((time * 31.0) + (n * 9.0)));
-        float beam = (smoothstep(4.2, 1.6, miss) + (0.10 * exp(-miss * miss / 70.0))) * flicker * smoothstep(6.0, 22.0, out_);
-        // Where it comes out
-        float spot_ = pow(max(dot(here, way), 0.0), 260.0);
-        beams += rays[i] * ((beam * 1.1) + (spot_ * burst * 0.8));
-        beams += vec3(1.0) * ((smoothstep(1.5, 0.0, miss) * 0.25 * beam) + (spot_ * spot_ * 0.35));
-        lit += rays[i] * pow(max(dot(here, way), 0.0), 14.0) * burst;
-      }
-      paint *= 1.0 - (0.90 * dndBest);
-      shine = mix(shine, (shine * 0.06) + (beams * 0.9), dndBest);
-      rim = mix(rim, lit * 1.3, dndBest);
-      glow = mix(glow, beams * 0.22, dndBest);
-    }
-    if ( dndMood < 0.0 ) {
-      // It opens from the side that faces you, with a pale edge
-      float edge = 1.0 - dot(normalize(dndSpot), normalize(dndEye)), wave = max(dndSince - 0.1, 0.0) * 1.7;
-      float gone = smoothstep(wave, wave - 0.12, edge), front = smoothstep(0.14, 0.0, abs(edge - wave + 0.06)) * step(0.001, wave);
-      float grey = dot(paint, vec3(0.30, 0.59, 0.11));
-      paint = mix(paint, vec3(0.92, 0.96, 1.0) * ((grey * 0.55) + 0.012), gone);
-      shine = mix(shine, vec3(0.0), gone) + (#b8d0ff * front * 0.7);
-      rim = mix(rim, vec3(0.0), gone) + (#b8d0ff * front);
-      dndDrained = gone;
-      glow = mix(glow, vec3(0.0), gone) + (#b8d0ff * front * 0.5);
-    }`,
-  gelatinous: /* glsl */`
-    // A gelatinous cube, and what's left of the last party hanging in it at different depths
-    float jelly = dndCloud((dndDeep(14.0) / 30.0) + (vec3(0.2, -0.3, 0.2) * time * 0.18)).x;
-    paint = mix(#0f5a50, #58d0a0, smoothstep(0.2, 0.8, jelly));
-    vec2 sway = vec2(sin((time * 0.7) + (side.x * 6.0)), cos(time * 0.5)) * 2.0;
+  lairactions: /* glsl */`
+    // The floor of a lair. On initiative count 20 it does something about you: light breaks out from under the number, and goes
+    // along every crack
     vec3 which;
-    vec2 far = dndPlace(spot + dndShift(34.0) + (side.xy * 90.0) + (sway * 0.6), 22.0, which);
-    paint = mix(paint, #2a7c6c, dndIcon(which.z < 0.5 ? @broken-bone : @cog, dndTurn(far, which.x * 6.28)) * 0.75);
-    vec2 near = dndPlace(spot + dndShift(12.0) + (side.yz * 90.0) + sway, 31.0, which);
-    near = dndTurn(near, ((which.x - 0.5) * 2.5) + (sin((time * 0.45) + (which.y * 6.28)) * 0.25));
-    float id = which.z < 0.28 ? @death-skull : which.z < 0.52 ? @broken-bone : which.z < 0.72 ? @broadsword : which.z < 0.88 ? @two-coins : @round-potion;
-    float thing = dndIcon(id, near);
-    paint = mix(paint, id == @two-coins ? #f0cc58 : #eafadc, thing * 0.88);
-    vec3 own;
-    float bubble = dndSpeck((dndDeep(6.0) - (dndUp * time * 3.0)) / 13.0, own);
-    float skin = smoothstep(0.03, 0.0, abs(bubble - (0.10 + (own.x * 0.09)))) * step(0.35, own.y);
-    paint = mix(paint, #d0ffe8, skin * 0.8);
-    shine = #40e0a0 * ((jelly * 0.10) + (skin * 0.2));`,
-  mimic: /* glsl */`
-    // A treasure chest, until it opens its eyes, has a look round, and bites. Only the side that's facing you does
-    bool d4 = abs(dndReach - 56.6) < 1.0, d6 = abs(dndReach - 52.0) < 1.0, d12 = abs(dndReach - 44.2) < 1.0, d2 = dndReach > 80.0;
-    vec3 eye = normalize(dndEye);
-    // Which side is on top, as the table's seen from above. Dice by its edges are seen at a slant, so where the eye is won't do
-    float awake = smoothstep(0.90, 0.95, abs(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))).z));
-    vec2 flat_ = q;
-    if ( d4 ) {
-      // Three sides of a d4 lean towards you, so it's only the nearest. The nudge is for when they're all as near
-      eye += vec3(0.05, 0.03, 0.01);
-      vec3 n = sign(dndFacing) * 0.57735, a = n * vec3(1.0, -1.0, -1.0), b = n * vec3(-1.0, 1.0, -1.0), c = n * vec3(-1.0, -1.0, 1.0);
-      vec3 far = vec3(dot(a, eye), dot(b, eye), dot(c, eye));
-      awake = step(max(far.x, max(far.y, far.z)), dot(n, eye));
-      // Its numbers go all ways up, so the chest stands the way the die does. Each corner is opposite a side
-      vec3 top = far.x < min(far.y, far.z) ? -a : far.y < far.z ? -b : -c;
-      top = normalize(top - (n * dot(top, n)));
-      flat_ = vec2(dot(dndSpot, cross(top, n)), dot(dndSpot, top)) / dndReach;
+    float edge = dndTiles((spot + (side.xy * 60.0)) / 15.0, which) * 15.0;
+    float rough = dndCloud(vec3(spot / 7.0, which.x * 20.0)).x;
+    paint = mix(#241c2c, #6c6078, (rough * 0.65) + (which.y * 0.35));
+    paint *= mix(0.6, 1.0, smoothstep(0.3, 2.0, edge));
+    float turn = fract((time / 6.5) + (side.x * 0.15)), r = length(q);
+    // It goes out as a ring, and cools behind it
+    float out_ = (turn * 4.6) - 0.15, lit = smoothstep(out_ + 0.10, out_ - 0.12, r) * exp(-max(out_ - r, 0.0) * 1.35);
+    lit *= smoothstep(0.0, 0.05, turn);
+    float idle = 0.16 + (0.10 * sin((time * 1.1) + (which.z * 6.28)));
+    float crack = smoothstep(1.25, 0.25, edge), hot = crack * max(lit * 1.25, idle);
+    paint = mix(paint, #0c0408, crack);
+    paint = mix(paint, mix(#c82c10, #ffe068, clamp(hot * 1.1, 0.0, 1.0)), clamp(hot * 1.4, 0.0, 1.0));
+    // The stones lift as it goes past, and glow at their edges
+    paint += #ff7828 * smoothstep(5.0, 0.6, edge) * lit * 0.45;
+    shine = #ff6418 * ((hot * 0.85) + (smoothstep(4.0, 0.6, edge) * lit * 0.25));
+    rim = #ff7c24 * (0.35 + (0.9 * lit));
+    glow = #ff6414 * hot * 0.6;`,
+  hoard: /* glsl */`
+    // What it was all for: coins sliding down the pile, with a few gems among them
+    vec2 p = spot + (side.xy * 60.0) + vec2(0.0, time * 0.9);
+    paint = #2c1804;
+    float glint = 0.0;
+    for ( int i = 0; i < 4; i++ ) {
+      float n = float(i);
+      vec3 own;
+      // Each layer is nearer, and slides a little faster
+      vec2 at = dndPlace(dndTurn(p + vec2(n * 7.3, (n * 4.1) + (time * n * 0.12)), n * 0.9), 11.5, own) / 1.22;
+      at = dndTurn(at, -n * 0.9);
+      // Most lie tilted, one way or another
+      vec2 lean = normalize(own.yz - 0.5 + 0.001);
+      float tilt = mix(0.72, 1.0, own.x), along = dot(at, lean);
+      vec2 flat_ = at + (lean * along * ((1.0 / tilt) - 1.0));
+      float far = length(flat_), here = smoothstep(1.0, 0.95, far);
+      float kind = dndHash(vec3(own.xy * 31.0, n)).x;
+      vec3 metal = kind < 0.74 ? mix(#b87410, #ffdc58, 0.35 + (own.z * 0.6)) : kind < 0.90 ? mix(#788088, #f4f8fc, 0.35 + (own.z * 0.6)) : mix(#7c3c1c, #f09058, 0.35 + (own.z * 0.6));
+      vec3 face = metal * (0.80 + (0.42 * dot(at, vec2(-0.45, 0.75))));
+      face = mix(face, metal * 1.35, smoothstep(0.76, 0.80, far));
+      face = mix(face, metal * 0.38, smoothstep(0.90, 0.96, far) + (smoothstep(0.05, 0.02, abs(far - 0.75)) * 0.7));
+      dndUnit = 3.7;
+      face = mix(face, metal * 0.42, dndIcon(own.z < 0.5 ? @dragon-head : @death-skull, dndTurn(flat_, (own.x - 0.5) * 5.0) * 1.6) * 0.8);
+      paint *= mix(1.0, 0.45, smoothstep(1.28, 0.95, length(at - vec2(0.10, -0.16))));
+      paint = mix(paint, face, here);
+      float spark = pow(max(sin((time * mix(0.6, 1.4, own.y)) + (own.x * 60.0)), 0.0), 20.0) * smoothstep(0.55, 0.0, length(at - vec2(-0.5, 0.5)));
+      glint = mix(glint, spark, here);
     }
-    // Each kind of die takes its own time, so they don't all bite at once. It's mid-bite at 20 seconds, which is where dice that
-    // don't move are stopped
-    float t = mod(time - 15.3, 7.3 + ((dndReach - 30.35) * 0.03));
-    float bang = max(t - 3.95, 0.0), sprung = max(t - 4.07, 0.0);
-    float jaw = smoothstep(3.95, 4.07, t) * (1.0 + (0.16 * exp(-sprung * 6.0) * cos(sprung * 28.0)));
-    // Two chomps, then it shuts
-    jaw *= 1.0 - (0.85 * (1.0 - smoothstep(0.03, 0.16, abs(t - 5.20)))) - (0.85 * (1.0 - smoothstep(0.03, 0.16, abs(t - 5.65))));
-    jaw *= (1.0 - smoothstep(6.15, 6.30, t)) * awake;
-    float lids = ((smoothstep(2.0, 2.4, t) * 0.42) + (smoothstep(3.85, 3.95, t) * 0.58)) * (1.0 - smoothstep(6.6, 6.95, t)) * awake;
-    float glance = (smoothstep(3.1, 3.18, t) * 2.0) - smoothstep(2.6, 2.68, t) - smoothstep(3.6, 3.68, t);
-    vec2 p = flat_ + (vec2(sin(t * 70.0), cos(t * 57.0)) * 0.05 * exp(-bang * 5.0) * step(3.95, t) * awake);
-    float soft = max(dndPixel / dndReach, 0.015);
-
-    // Where its mouth and eyes go, round the number. A d4 has its numbers in the corners, so they're between those
-    float seam = d4 ? -0.36 : 0.0, wide = d2 ? 0.80 : d4 ? 1.05 : 1.12, tall = d2 ? 0.86 : d4 ? 0.52 : d12 ? 0.74 : 0.82;
-    vec2 eyes = d2 ? vec2(0.66, 0.50) : d4 ? vec2(0.40, 0.42) : d6 ? vec2(0.72, 0.76) : d12 ? vec2(0.25, 0.94) : vec2(0.27, 1.13);
-    float big = d2 ? 0.17 : d4 ? 0.22 : 0.20;
-    float up = p.y - seam, across = p.x / wide;
-    // How far this is inside its lips, which are an ellipse. The seam between the lid and the chest runs on past them
-    vec2 lips = vec2(wide, max(jaw * tall, 0.001)), at = vec2(p.x, up) / lips;
-    float inside = length(at) * (1.0 - length(at)) / max(length(at / lips), 0.0001);
-    // The d20 and d12 have too many small sides for that, and for straps. They have one band, right round the middle of the die,
-    // which goes straight across the highest side
-    bool banded = d12 || (abs(dndReach - 30.35) < 0.5);
-    vec3 pole = d12 ? vec3(0.68819, 0.58779, 0.42533) : vec3(0.35682, -0.93417, 0.0), ahead = normalize(cross(pole, vec3(0.0, 0.0, 1.0)));
-    float high = banded ? dot(dndSpot, pole) / dndReach : up;
-    if ( !banded ) inside = max(inside, -abs(up));
-
-    // Planks, paler on the lid, with straps down them and a rail along each side of the gap
-    float plank = floor(up / 0.36);
-    vec3 own = dndHash(vec3(plank, side.yz * 9.0));
-    float grain = dndNoise(vec3((p.x * 1.9) + (own.x * 20.0), p.y * 26.0, 3.0)).x;
-    paint = mix(#54280e, #8c4e20, (grain * 0.7) + (own.y * 0.3)) * (high > 0.0 ? 1.35 : 0.9);
-    float joint = (0.5 - abs(fract(up / 0.36) - 0.5)) * 0.36;
-    paint *= mix(0.35, 1.0, smoothstep(0.0, 0.035, joint));
-    float strap = banded ? abs(high) : abs(abs(p.x) - 0.84), rail = abs(-inside - 0.075);
-    // There's no rail on those until its mouth opens
-    if ( banded ) rail += 1.0 - smoothstep(0.02, 0.06, jaw);
-    float round_ = atan(dot(dndSpot, cross(pole, ahead)), dot(dndSpot, ahead)) / 6.2832, studs = d12 ? 20.0 : 30.0;
-    vec2 stud = vec2(strap, banded ? (fract(round_ * studs) - 0.5) * (d12 ? 0.54 : 0.58) : (fract((up / 0.44) + 0.5) - 0.5) * 0.44);
-    // A glint slides over the brass, so that it's never quite still
-    float glint = pow(0.5 + (0.5 * sin(((p.x + p.y) * 2.0) - (time * 1.5))), 6.0) * 0.45;
-    vec3 brass = mix(#a86c14, #f4c040, smoothstep(0.10, 0.0, strap)) * (mix(0.85, 1.1, grain) + glint);
-    paint = mix(paint, #1c0a08, 1.0 - smoothstep(0.125, 0.125 + soft, strap));
-    paint = mix(paint, brass, 1.0 - smoothstep(0.095, 0.095 + soft, strap));
-    paint = mix(paint, #6c3c08, 1.0 - smoothstep(0.035, 0.035 + soft, length(stud)));
-    paint = mix(paint, #1c0a08, 1.0 - smoothstep(0.095, 0.095 + soft, rail));
-    paint = mix(paint, mix(#b07818, #f8cc54, grain) * (1.0 + glint), 1.0 - smoothstep(0.045, 0.045 + soft, rail));
-
-    // Its mouth opens round the number, so what's close round that has to go dark too. Only the number itself is pale
-    float gape = smoothstep(-soft, soft, inside) * smoothstep(0.02, 0.10, jaw), clear = dndRoom;
-    float number = smoothstep(0.10, 0.22, diffuseColor.g);
-    dndRoom = max(dndRoom, gape * (1.0 - number));
-    vec3 throat = mix(#7c1428, #24040c, smoothstep(0.0, 0.45, inside));
-    float point = 1.0 - (abs(fract(p.x / 0.29) - 0.5) * 2.0);
-    float tooth = (point * mix(0.20, 0.44, abs(across)) * min(jaw, 1.0)) - inside;
-    throat = mix(throat, #1c0a08, smoothstep(-0.05, -0.02, tooth) * clear);
-    throat = mix(throat, mix(#d8c088, #fffbe8, smoothstep(0.0, 0.12, tooth)), smoothstep(-soft, soft, tooth) * clear);
-    paint = mix(paint, throat, gape);
-    // Its tongue hangs out over the bottom lip
-    float fat = d4 ? 0.20 : 0.24;
-    vec2 lick = vec2(p.x - (sin((t * 9.0) + (up * 4.0)) * 0.05 * (0.2 - up)), up + (jaw * (d4 ? 0.36 : tall + 0.05)));
-    float tongue = max(abs(lick.x), length(vec2(lick.x, min(lick.y, 0.0)))) - fat;
-    float out_ = smoothstep(0.35, 0.7, jaw) * step(up, 0.0) * clear;
-    paint = mix(paint, #1c0a08, (1.0 - smoothstep(0.035, 0.035 + soft, tongue)) * out_);
-    vec3 pink = mix(#a81c44, #ff6490, smoothstep(0.0, 0.05, abs(lick.x)));
-    paint = mix(paint, pink, (1.0 - smoothstep(-soft, soft, tongue)) * out_);
-
-    // Angry yellow eyes. They're slits until it bites
-    vec2 e = vec2(abs(p.x) - eyes.x, p.y - eyes.y - (jaw * 0.03)) / vec2(big, d4 ? big * 1.4 : big);
-    float ball = length(vec2(e.x, e.y / max(lids, 0.05))) - 1.0;
-    ball = max(ball, (e.y - (e.x * 0.55) - (0.45 * lids)) * 0.9) * mix(0.35, 1.0, lids);
-    float shown = smoothstep(0.02, 0.12, lids), blur = soft / big;
-    paint = mix(paint, #1c0a08, (1.0 - smoothstep(0.20, 0.20 + blur, ball)) * shown);
-    float white = (1.0 - smoothstep(-blur, blur, ball)) * shown;
-    vec2 pupil = vec2(e.x - (glance * 0.45 * sign(p.x)), e.y);
-    float slit = smoothstep(1.0 - blur, 1.0 + (blur * 2.0), length(pupil / vec2(0.26, 0.60)));
-    paint = mix(paint, mix(#1c0a08, mix(#ffe040, #f09010, smoothstep(0.3, 1.0, length(e))), slit), white);
-    shine = #ffc020 * white * slit * 0.22;`,
+    // Gems, cut with flat sides
+    vec3 which;
+    vec2 g = dndPlace(p + (side.yz * 90.0), 31.0, which);
+    vec3 hue = which.x < 0.33 ? #e01840 : which.x < 0.66 ? #18b868 : #2868f0;
+    float a = atan(g.y, g.x) + which.y, side_ = 6.2832 / 6.0, sector = floor((a / side_) + 0.5);
+    float gem = length(g) * cos(a - (sector * side_)), here = smoothstep(0.62, 0.58, gem) * step(0.45, which.z);
+    float facet = dndHash(vec3(sector, which.xy * 9.0)).x;
+    float flash = pow(max(sin((time * 1.1) + (facet * 6.28) + (which.y * 6.0)), 0.0), 8.0);
+    vec3 stone = hue * (gem < 0.30 ? 1.15 : 0.45 + (facet * 0.75));
+    paint = mix(paint, #2c1804, smoothstep(0.74, 0.62, gem) * step(0.45, which.z) * 0.8);
+    paint = mix(paint, stone + (vec3(1.0) * flash * 0.5), here);
+    glint *= 1.0 - here;
+    paint = mix(paint, #fffbe0, glint);
+    shine = (#ffe890 * glint * 0.8) + (hue * here * (0.08 + (flash * 0.4)));`,
+  bestiary: /* glsl */`
+    // A page of the Monster Manual, being written. Each beast is inked in, with notes beside it, and fades for the next
+    float age = dndCloud(vec3(spot / 26.0, side.x * 9.0)).x, fibre = dndNoise(vec3(spot.x / 1.4, spot.y / 5.0, 3.0)).x;
+    paint = mix(#c8a468, #f6e6bc, smoothstep(0.2, 0.75, age) * 0.8 + (fibre * 0.2));
+    // Lines of notes, that nobody can read
+    float line = (spot.y + (side.y * 30.0)) / 4.2, row = floor(line), y = fract(line) - 0.5;
+    float x = spot.x + (side.z * 80.0), word = dndNoise(vec3(x / 3.4, row * 3.0, 2.0)).x;
+    float hand = (dndNoise(vec3(x / 0.75, row * 5.0, 7.0)).x - 0.5) * 1.1;
+    float note = smoothstep(0.16, 0.06, abs(y - (hand * 0.55))) * step(0.38, word);
+    float wrote = smoothstep(0.0, 0.03, fract((time * 0.045) + (row * 0.071)) - fract((x / 130.0) + 0.5) * 0.45);
+    vec3 which;
+    vec2 at = dndPlace(spot + (side.xy * 90.0), 30.0, which);
+    // Which beast it is changes while there's nothing to see
+    float turn = (time * 0.085) + which.y, stage = fract(turn);
+    vec3 own = dndHash(vec3(floor(turn), which.xz * 9.0));
+    float n = floor(own.x * 8.0);
+    float id = n < 1.0 ? @griffin-symbol : n < 2.0 ? @hydra : n < 3.0 ? @giant-squid : n < 4.0 ? @cyclops : n < 5.0 ? @medusa-head : n < 6.0 ? @wyvern : n < 7.0 ? @spider-alt : @minotaur;
+    float beast = dndIcon(id, at), clear = smoothstep(1.35, 0.95, length(at));
+    // The pen goes down it from the top
+    float pen = 1.15 - (smoothstep(0.02, 0.24, stage) * 2.4), drawn = smoothstep(pen - 0.06, pen + 0.10, at.y) * smoothstep(1.0, 0.93, stage);
+    float hatch = smoothstep(-0.25, 0.25, sin((at.x + at.y) * 34.0));
+    vec3 ink = mix(#6c1810, #28140c, step(0.35, own.y));
+    paint = mix(paint, ink, note * (1.0 - clear) * wrote * 0.62);
+    // Its outline is solid, and it's shaded down one side
+    float shade = mix(1.0, mix(0.78, 1.0, hatch), smoothstep(-0.2, 0.5, at.x - (at.y * 0.4)));
+    paint = mix(paint, ink, beast * drawn * shade * 0.92);
+    float wet = smoothstep(0.16, 0.0, abs(at.y - pen - 0.04)) * beast * step(stage, 0.26);
+    paint = mix(paint, #100804, wet);
+    shine = #c88040 * wet * 0.10;`,
 
   /* ---- Heroes of the Borderlands ---- */
   keep: /* glsl */`

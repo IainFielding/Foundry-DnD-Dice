@@ -57,16 +57,16 @@ Every set has a d2, d4, d6, d8, d10, d12, d20, d100, a Fate die (`/roll 1df`) an
 <table>
   <tr>
     <td align="center" valign="top" width="200">
-      <img src="docs/moving/beholder.webp" width="190" alt="Beholder d20"><br>
-      <b>Beholder 🔆</b><br>A great eye on every side
+      <img src="docs/moving/lairactions.webp" width="190" alt="Lair Actions d20"><br>
+      <b>Lair Actions 🔆</b><br>The floor breaks open, on initiative count 20
     </td>
     <td align="center" valign="top" width="200">
-      <img src="docs/moving/gelatinous.webp" width="190" alt="Gelatinous Cube d20"><br>
-      <b>Gelatinous Cube 🐾</b><br>What's left of the last party, hanging in the jelly
+      <img src="docs/moving/hoard.webp" width="190" alt="Treasure Hoard d20"><br>
+      <b>Treasure Hoard 🐾</b><br>Coins and gems, sliding down the pile
     </td>
     <td align="center" valign="top" width="200">
-      <img src="docs/moving/mimic.webp" width="190" alt="Mimic d20"><br>
-      <b>Mimic</b><br>Plain old planks, but for the teeth and eyes
+      <img src="docs/moving/bestiary.webp" width="190" alt="The Bestiary d20"><br>
+      <b>The Bestiary</b><br>Monsters inked onto the page, one after another
     </td>
   </tr>
 </table>
@@ -124,6 +124,8 @@ You need Foundry VTT v14 and Dice So Nice 7.0.0 or later. You don't need the boo
 
 It's about 30 MB. To update, choose **Update** beside the module on the setup screen.
 
+> **If you use the Beholder, Gelatinous Cube or Mimic,** they're in [Sogrom's D&D Dice - Monsters](https://github.com/IainFielding/Foundry-DnD-Dice-Monsters) now. Install it, and players don't need to pick their dice again.
+
 > **If you had version 1.2.1 or earlier,** every set was in this module. Most have modules of their own now: see [Sogrom's other dice](#sogroms-other-dice). Install the ones you use, and players don't need to pick their dice again.
 
 ## Choosing your dice
@@ -136,8 +138,8 @@ These are in Dice So Nice's settings: choose the cog beside your dice pack. Each
 
 - **Animated dice:** turn it off to have a set's dice stay still.
 - **The highest side:** to have the D&D dragon ampersand in place of the highest number, such as the 20 on a d20, use **Highest side**. The d4 and the coin stay as they are. It's only in D&D worlds, as the ampersand comes from the D&D system.
-- **Trails:** sets marked 🐾 leave a trail as they roll, such as the Gelatinous Cube's slime. To turn a set's trail off, use **Trail on the table**.
-- **Reacting to the roll:** sets marked 🔆 can shine brighter when a die rolls its highest number, and dim at its lowest. The Beholder fires its eye rays, or drains away in its antimagic cone. It starts turned off. To turn it on for a set, use **React to the highest and lowest numbers**. Coins, d2s, d4s and hidden rolls never react, and nor do any dice while **Animated dice** is off.
+- **Trails:** sets marked 🐾 leave a trail as they roll, such as the Treasure Hoard's coins. To turn a set's trail off, use **Trail on the table**.
+- **Reacting to the roll:** sets marked 🔆 can shine brighter when a die rolls its highest number, and dim at its lowest. It starts turned off. To turn it on for a set, use **React to the highest and lowest numbers**. Coins, d2s, d4s and hidden rolls never react, and nor do any dice while **Animated dice** is off.
 - **Seeing them for longer:** Dice So Nice clears dice away two seconds after they land. To give them longer, raise **Millisecs Before Hiding** or turn off **Automatically Hide** in its settings.
 - **Seeing the glow:** turn on **Realistic lighting** and **Glowing lights** in Dice So Nice's settings.
 
@@ -161,6 +163,8 @@ They all work together, and none of the sets are the same:
 - [Sogrom's D&D Dice - World of Warcraft](https://github.com/IainFielding/Foundry-DnD-Dice-World-of-Warcraft) has 12 sets, for World of Warcraft
 - [Sogrom's D&D Dice - Classes](https://github.com/IainFielding/Foundry-DnD-Dice-Classes) has 13 sets, for the classes
 - [Sogrom's D&D Dice - Dragons](https://github.com/IainFielding/Foundry-DnD-Dice-Dragons) has 15 sets, for chromatic, metallic and gem dragons
+- [Sogrom's D&D Dice - Species](https://github.com/IainFielding/Foundry-DnD-Dice-Species) has 31 sets, for the species, from the Aasimar to the Worgen
+- [Sogrom's D&D Dice - Monsters](https://github.com/IainFielding/Foundry-DnD-Dice-Monsters) has 17 sets, for monsters, from the Beholder to the Tarrasque
 - [Sogrom's D&D Dice - Legends & Villains](https://github.com/IainFielding/Foundry-DnD-Dice-Legends-Villains) has 24 sets, for famous heroes and villains
 
 ## Credits

@@ -109,20 +109,20 @@
    244,
    208
   ],
-  "beholder": [
+  "lairactions": [
+   255,
    244,
-   255,
-   240
+   224
   ],
-  "gelatinous": [
-   12,
+  "hoard": [
+   255,
+   251,
+   232
+  ],
+  "bestiary": [
    52,
-   44
-  ],
-  "mimic": [
-   255,
-   240,
-   204
+   24,
+   12
   ],
   "keep": [
    255,
@@ -158,7 +158,7 @@
  "carved": [
   "divine",
   "greyhawk",
-  "gelatinous",
+  "bestiary",
   "borderwilds",
   "cauldron"
  ]
