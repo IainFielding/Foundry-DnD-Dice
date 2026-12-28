@@ -99,10 +99,12 @@ export const CORE = {
 
   /* ---- Monster Manual ---- */
   beholder: /* glsl */`
-    // Every side is the beholder's great eye, which widens and narrows as it looks at you
+    // Every side is the beholder's great eye, which widens and narrows as it looks at you. Its highest number fires all ten of its
+    // eye rays, and its lowest is its antimagic cone, which drains the colour from the die and stops it
+    float now = time - (max(dndSince - 1.1, 0.0) * max(-dndMood, 0.0));
     float r = length(q), a = atan(q.y, q.x);
-    float wide = 0.78 + (0.10 * sin((time * 0.7) + (side.x * 6.0))) + (0.03 * sin(time * 2.3));
-    vec3 grain = dndNoise(vec3(cos(a) * 9.0, sin(a) * 9.0, (r * 1.6) - (time * 0.10)));
+    float wide = 0.78 + (0.10 * sin((now * 0.7) + (side.x * 6.0))) + (0.03 * sin(now * 2.3)) - (0.30 * dndBest);
+    vec3 grain = dndNoise(vec3(cos(a) * 9.0, sin(a) * 9.0, (r * 1.6) - (now * 0.10)));
     float fibre = smoothstep(0.25, 0.75, grain.x);
     vec3 iris = mix(#0a6048, #42f0a0, fibre * smoothstep(1.7, wide, r));
     iris = mix(iris, #e4ffb0, smoothstep(0.16, 0.0, abs(r - wide - 0.10)) * mix(0.4, 1.0, fibre));
@@ -111,7 +113,46 @@ export const CORE = {
     float ray = smoothstep(0.30, 0.0, abs(r - wide - 0.12)) * mix(0.35, 1.0, fibre);
     shine = #30e890 * ray * 0.55;
     rim = #1c9c70;
-    glow = #28e08c * ray * 0.5;`,
+    glow = #28e08c * ray * 0.5;
+    if ( dndBest > 0.0 ) {
+      // Charm, paralysis, fear, slowness, enervation, telekinesis, sleep, petrification, disintegration and death
+      vec3 rays[10] = vec3[10](#ff58b8, #ffd830, #8c30ff, #3070ff, #a0ff28, #28e8ff, #5848ff, #ff8c28, #28ff60, #ff2020);
+      vec3 beams = vec3(0.0), lit = vec3(0.0), here = normalize(dndSpot);
+      for ( int i = 0; i < 10; i++ ) {
+        float n = float(i), when = dndSince - 0.10 - (n * 0.07);
+        if ( when < 0.0 ) continue;
+        // Spread evenly round the die, each sweeping about its own way
+        float high = 1.0 - ((n + 0.5) / 5.0), turn = (n * 2.39996) + (dndSeed * 6.28) + (time * (mod(n, 2.0) < 0.5 ? 0.55 : -0.45));
+        high = clamp(high + (0.16 * sin((time * 0.9) + (n * 1.7))), -0.98, 0.98);
+        vec3 way = vec3(cos(turn) * sqrt(1.0 - (high * high)), high, sin(turn) * sqrt(1.0 - (high * high)));
+        // How near our line of sight comes to the beam, which runs from the middle of the die out through its side
+        float slant = dot(dndInto, way), along = dot(dndSpot, way), into_ = dot(dndSpot, dndInto);
+        float out_ = (along - (slant * into_)) / max(1.0 - (slant * slant), 0.02);
+        float miss = length(dndSpot + (dndInto * max((slant * out_) - into_, 0.0)) - (way * max(out_, 0.0)));
+        float burst = 1.0 + (2.0 * exp(-when * 5.0)), flicker = 0.85 + (0.15 * sin((time * 31.0) + (n * 9.0)));
+        float beam = (smoothstep(4.2, 1.6, miss) + (0.10 * exp(-miss * miss / 70.0))) * flicker * smoothstep(6.0, 22.0, out_);
+        // Where it comes out
+        float spot_ = pow(max(dot(here, way), 0.0), 260.0);
+        beams += rays[i] * ((beam * 1.1) + (spot_ * burst * 0.8));
+        beams += vec3(1.0) * ((smoothstep(1.5, 0.0, miss) * 0.25 * beam) + (spot_ * spot_ * 0.35));
+        lit += rays[i] * pow(max(dot(here, way), 0.0), 14.0) * burst;
+      }
+      paint *= 1.0 - (0.90 * dndBest);
+      shine = mix(shine, (shine * 0.06) + (beams * 0.9), dndBest);
+      rim = mix(rim, lit * 1.3, dndBest);
+      glow = mix(glow, beams * 0.22, dndBest);
+    }
+    if ( dndMood < 0.0 ) {
+      // It opens from the side that faces you, with a pale edge
+      float edge = 1.0 - dot(normalize(dndSpot), normalize(dndEye)), wave = max(dndSince - 0.1, 0.0) * 1.7;
+      float gone = smoothstep(wave, wave - 0.12, edge), front = smoothstep(0.14, 0.0, abs(edge - wave + 0.06)) * step(0.001, wave);
+      float grey = dot(paint, vec3(0.30, 0.59, 0.11));
+      paint = mix(paint, vec3(0.92, 0.96, 1.0) * ((grey * 0.55) + 0.012), gone);
+      shine = mix(shine, vec3(0.0), gone) + (#b8d0ff * front * 0.7);
+      rim = mix(rim, vec3(0.0), gone) + (#b8d0ff * front);
+      dndDrained = gone;
+      glow = mix(glow, vec3(0.0), gone) + (#b8d0ff * front * 0.5);
+    }`,
   gelatinous: /* glsl */`
     // A gelatinous cube, and what's left of the last party hanging in it at different depths
     float jelly = dndCloud((dndDeep(14.0) / 30.0) + (vec3(0.2, -0.3, 0.2) * time * 0.18)).x;

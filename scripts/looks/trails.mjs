@@ -12,6 +12,7 @@
  * - `glow`     how much of its light spills out
  * - `dull`     that slime has no spots of wet shine on it
  * - `also`     something else now and then, with how often
+ * - `off`      that it only leaves one if a player turns it on
  */
 export const TRAILS = {
   manythings: { kind: "icon", icons: ["card-random", "card-joker"], colours: ["f6ead0", "f0c860"], size: 0.85, every: 1.1, life: 6, strong: 1, spread: 0.35 },
