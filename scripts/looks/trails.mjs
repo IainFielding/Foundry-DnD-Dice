@@ -13,10 +13,9 @@
  * - `dull`     that slime has no spots of wet shine on it
  * - `kinds`    what's different for each of the set's kinds, by number, such as { 1: { colours: [...] } }, or null for none
  * - `also`     something else now and then, with how often
- * - `off`      that it only leaves one if a player turns it on
  */
 export const TRAILS = {
   manythings: { kind: "icon", icons: ["card-random", "card-joker"], colours: ["f6ead0", "f0c860"], size: 0.85, every: 1.1, life: 6, strong: 1, spread: 0.35 },
-  hoard: { kind: "icon", icons: ["two-coins"], colours: ["e8a828", "ffe078"], size: 0.7, every: 1.0, life: 6, strong: 1, spread: 0.45, off: true },
+  hoard: { kind: "icon", icons: ["two-coins"], colours: ["e8a828", "ffe078"], size: 0.7, every: 1.0, life: 6, strong: 1, spread: 0.45 },
   cauldron: { kind: "slime", colours: ["4c9c14", "a8f030"], size: 1.0, every: 0.32, life: 4.5, strong: 0.85, spread: 0.2, glow: 0.12, dull: true }
 };
